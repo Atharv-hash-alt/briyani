@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trisha, Biryani?</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #fff8ed;
+      color: #3e281b;
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 24px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      border-bottom: 1px solid #ead8c4;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #a63d20;
+    }
+
+    .nav-tag {
+      font-size: 12px;
+      color: #9b8069;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 55px 0;
+    }
+
+    .hero-content {
+      max-width: 680px;
+      width: 100%;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: #f5e5ce;
+      color: #a64a2c;
+      padding: 9px 18px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin-bottom: 25px;
+    }
+
+    .biryani {
+      font-size: clamp(80px, 15vw, 130px);
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: float 3s ease-in-out infinite;
+      filter: drop-shadow(0 12px 10px #b77c3340);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 7vw, 66px);
+      line-height: 1.15;
+      margin-bottom: 22px;
+    }
+
+    h1 span {
+      color: #b84b29;
+      font-style: italic;
+    }
+
+    .description {
+      color: #8b7563;
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 460px;
+      margin: 0 auto 35px;
+    }
+
+    .question {
+      background: white;
+      border: 1px solid #f0dfcb;
+      border-radius: 24px;
+      padding: 30px 22px;
+      max-width: 480px;
+      margin: 0 auto;
+      box-shadow: 0 15px 50px #7a45200d;
+    }
+
+    .question h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      margin-bottom: 10px;
+    }
+
+    .question p {
+      font-size: 13px;
+      color: #a18a76;
+      margin-bottom: 25px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      border-radius: 50px;
+      padding: 15px 30px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .yes-btn {
+      background: #b84b29;
+      color: white;
+      box-shadow: 0 5px 15px #b84b2933;
+    }
+
+    .yes-btn:hover {
+      background: #96391d;
+      transform: translateY(-3px);
+    }
+
+    .no-btn {
+      background: #f5eee5;
+      color: #8b7563;
+      border: 1px solid #ead8c4;
+    }
+
+    .no-btn:hover {
+      background: #efe2d3;
+    }
+
+    #response {
+      display: none;
+      margin-top: 25px;
+      padding: 22px;
+      border-radius: 16px;
+      background: #fff4e5;
+      animation: appear 0.5s ease;
+    }
+
+    #response h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: #a63d20;
+      margin-bottom: 10px;
+    }
+
+    #response p {
+      color: #8b7563;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .footer {
+      text-align: center;
+      padding: 30px 0;
+      border-top: 1px solid #ead8c4;
+      color: #b09a85;
+      font-size: 12px;
+    }
+
+    .footer span {
+      color: #b84b29;
+    }
+
+    .floating {
+      position: fixed;
+      pointer-events: none;
+      opacity: 0.12;
+      font-size: 30px;
+      z-index: -1;
+    }
+
+    .f1 { top: 15%; left: 5%; }
+    .f2 { top: 30%; right: 7%; }
+    .f3 { bottom: 15%; left: 10%; }
+    .f4 { bottom: 20%; right: 8%; }
+
+    @media (max-width: 500px) {
+      .container { padding: 18px; }
+      .hero { min-height: 80vh; }
+      .question { padding: 25px 18px; }
+      .question h2 { font-size: 22px; }
+      .buttons { gap: 10px; }
+      button { padding: 14px 25px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="floating f1">🍚</div>
+  <div class="floating f2">🌶️</div>
+  <div class="floating f3">✨</div>
+  <div class="floating f4">🍗</div>
+
+  <div class="container">
+
+    <nav>
+      <div class="logo">A little something.</div>
+      <div class="nav-tag">A very important question</div>
+    </nav>
+
+    <main class="hero">
+      <div class="hero-content">
+
+        <div class="eyebrow">AN OFFICIAL INVITATION</div>
+
+        <div class="biryani">🍛</div>
+
+        <h1>
+          Trisha, will you<br>
+          go on a <span>biryani date</span><br>
+          with me?
+        </h1>
+
+        <p class="description">
+          I have been thinking about something important.
+          And by something important, I mean a plate of
+          really good biryani. And you, obviously.
+        </p>
+
+        <div class="question">
+          <h2>So, what do you say?</h2>
+          <p>One plate of biryani. Two people. No regrets.</p>
+
+          <div class="buttons">
+            <button class="yes-btn" onclick="sayYes()">
+              YES, LET'S GO!
+            </button>
+
+            <button class="no-btn" id="noBtn" onclick="sayNo()">
+              No :(
+            </button>
+          </div>
+
+          <div id="response">
+            <h3 id="responseTitle"></h3>
+            <p id="responseText"></p>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      Made with <span>♥</span> and an unreasonable amount of
+      biryani cravings.
+    </footer>
+
+  </div>
+
+  <script>
+    let noCount = 0;
+
+    const noMessages = [
+      "Are you sure? Think about the biryani.",
+      "But the biryani will be so good.",
+      "Trisha, this is getting personal.",
+      "I'm literally asking for biryani.",
+      "Okay, but what if we get extra raita?",
+      "You can't say no to biryani forever."
+    ];
+
+    function sayYes() {
+      document.getElementById("response").style.display = "block";
+
+      document.getElementById("responseTitle").innerHTML =
+        "YAY! BIRYANI DATE IT IS! 🎉";
+
+      document.getElementById("responseText").innerHTML =
+        "Okay, now the only question is where we're going. " +
+        "You pick the place, I'll handle the biryani cravings. " +
+        "This is going to be legendary.";
+
+      document.getElementById("noBtn").style.display = "none";
+
+      document.querySelector(".question h2").innerHTML =
+        "Best decision ever.";
+
+      document.getElementById("response").scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+      });
+
+      createConfetti();
+    }
+
+    function sayNo() {
+      const btn = document.getElementById("noBtn");
+
+      if (noCount < noMessages.length) {
+        btn.innerText = noMessages[noCount];
+        noCount++;
+      } else {
+        btn.innerText = "Okay, but biryani though?";
+      }
+
+      btn.style.position = "relative";
+
+      const x = Math.random() * 80 - 40;
+      const y = Math.random() * 40 - 20;
+
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function createConfetti() {
+      const emojis = ["🍛", "❤️", "✨", "🍗", "🎉"];
+
+      for (let i = 0; i < 35; i++) {
+        const confetti = document.createElement("div");
+
+        confetti.innerText =
+          emojis[Math.floor(Math.random() * emojis.length)];
+
+        confetti.style.position = "fixed";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.top = "-30px";
+        confetti.style.fontSize = "25px";
+        confetti.style.zIndex = "1000";
+        confetti.style.pointerEvents = "none";
+
+        document.body.appendChild(confetti);
+
+        const duration = 2000 + Math.random() * 2000;
+
+        confetti.animate([
+          { transform: "translateY(0) rotate(0deg)", opacity: 1 },
+          {
+            transform: `translateY(110vh) rotate(${Math.random() * 720}deg)`,
+            opacity: 0
+          }
+        ], {
+          duration: duration,
+          easing: "ease-in",
+          fill: "forwards"
+        });
+
+        setTimeout(() => confetti.remove(), duration);
+      }
+    }
+  </script>
+
+</body>
+</html>
